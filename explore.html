@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore India — Interactive Map & Cultural Search | Bharat Darshan</title>
+  <meta name="description" content="Search any Indian state, Union Territory, festival, dance, food, music, craft, or heritage monument across India using our real-time interactive search and SVG map.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Sticky Global Navigation -->
+  <header class="navbar" id="main-navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" id="nav-brand-logo">
+        <span class="brand-flag">🇮🇳</span>
+        <div class="brand-title">
+          <span class="brand-main">Bharat Darshan</span>
+          <span class="brand-sub">One Nation • Many Cultures</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="nav-menu-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="explore.html" class="nav-link active">Explore India</a></li>
+          <li><a href="#states-section" class="nav-link">States</a></li>
+          <li><a href="#uts-section" class="nav-link">Union Territories</a></li>
+          <li><a href="index.html#culture-section" class="nav-link">Culture</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-search-btn" id="global-search-trigger" aria-label="Search cultural traditions">
+          <span>🔍</span>
+          <span>Search</span>
+          <span class="search-shortcut-badge">/</span>
+        </button>
+        <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Exploration Hub -->
+  <main class="section-spacing" style="padding-top: 3.5rem;">
+    <div class="container">
+      
+      <!-- Top Title & Search Hero Container -->
+      <div class="search-hero-container">
+        <div class="section-header" style="margin-bottom: 2rem;">
+          <span class="badge-tag">Interactive Cultural Search</span>
+          <h1 style="font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 0.6rem;">
+            Where would you like to explore?
+          </h1>
+          <p class="section-subtitle">
+            Search across 28 states, 8 union territories, classical dance forms, traditional cuisines, sacred festivals, and living crafts.
+          </p>
+        </div>
+
+        <!-- Prominent Search Bar -->
+        <div class="search-box-wrapper">
+          <div class="search-input-group">
+            <span class="search-input-icon">🔍</span>
+            <input type="text" 
+                   id="cultural-search-input" 
+                   class="main-search-input" 
+                   placeholder="Search a state, Union Territory, festival, food, dance or tradition…"
+                   autocomplete="off"
+                   aria-label="Search state, union territory, festival, food, dance or tradition">
+            <button class="search-clear-btn" id="search-clear-btn" aria-label="Clear search query">✕</button>
+          </div>
+
+          <!-- Live Animated Search Dropdown -->
+          <div class="search-results-dropdown" id="search-dropdown-results" role="listbox"></div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="filter-chips-wrapper" id="filter-chips-group">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="states">States (28)</button>
+          <button class="filter-chip" data-filter="uts">Union Territories (8)</button>
+          <button class="filter-chip" data-filter="festivals">🎉 Festivals</button>
+          <button class="filter-chip" data-filter="food">🍛 Food & Cuisine</button>
+          <button class="filter-chip" data-filter="dance">🎭 Dance</button>
+          <button class="filter-chip" data-filter="music">🎵 Music</button>
+          <button class="filter-chip" data-filter="crafts">🎨 Art & Crafts</button>
+          <button class="filter-chip" data-filter="heritage">🏛️ Heritage</button>
+        </div>
+      </div>
+
+      <!-- Interactive India SVG Map Section -->
+      <section class="map-section-wrapper" id="map-section">
+        <div class="section-header" style="margin-bottom: 2.5rem;">
+          <span class="badge-tag badge-gold">Vector Map Explorer</span>
+          <h2 class="section-title">Explore India on the Map</h2>
+          <div class="cultural-divider">
+            <span class="cultural-divider-icon">✦</span>
+          </div>
+          <p class="section-subtitle">
+            Hover over any region to view cultural snapshots, or click directly to open its detailed story.
+          </p>
+        </div>
+
+        <div class="map-interaction-grid">
+          <!-- Interactive SVG Map Canvas -->
+          <div class="map-container" id="india-interactive-map-container">
+            <!-- Rendered dynamically by map.js -->
+          </div>
+
+          <!-- Dynamic State Live Preview Card -->
+          <div class="map-preview-panel" id="map-preview-panel">
+            <!-- Updated in real time upon map hover/selection -->
+          </div>
+        </div>
+
+        <!-- Mobile Fallback Quick Selector -->
+        <div class="mobile-state-selector-wrapper">
+          <label for="mobile-state-select" style="font-weight: 700; color: var(--deep-blue); margin-bottom: 0.5rem; display: block;">
+            📱 Select a State or Territory to Explore:
+          </label>
+          <select id="mobile-state-select" class="mobile-state-select">
+            <!-- Populated by map.js -->
+          </select>
+        </div>
+      </section>
+
+      <!-- All 28 States Section -->
+      <section class="section-spacing" id="states-section" style="padding-top: 2rem;">
+        <div class="section-header">
+          <span class="badge-tag badge-blue">Complete Directory</span>
+          <h2 class="section-title">Explore by State</h2>
+          <div class="cultural-divider">
+            <span class="cultural-divider-icon">✦</span>
+          </div>
+          <p class="section-subtitle">
+            Discover the individual heritage, unique cuisines, traditional dances, and historical monuments of all 28 Indian states.
+          </p>
+        </div>
+
+        <!-- 28 State Cards Grid -->
+        <div class="cards-grid" id="states-cards-grid">
+          <!-- Populated dynamically by search.js using BHARAT_DATA -->
+        </div>
+      </section>
+
+      <!-- 8 Union Territories Section (Gold/Deep-Blue Accent) -->
+      <section class="section-spacing" id="uts-section" style="padding-top: 1rem;">
+        <div style="background: var(--deep-blue-light); border-radius: var(--radius-lg); padding: 3.5rem 2.5rem; border: 2px solid var(--border-gold);">
+          <div class="section-header" style="margin-bottom: 3rem;">
+            <span class="badge-tag badge-gold">Special Territories</span>
+            <h2 class="section-title" style="color: var(--deep-blue);">Union Territories of India</h2>
+            <div class="cultural-divider">
+              <span class="cultural-divider-icon">✦</span>
+            </div>
+            <p class="section-subtitle">
+              From the coral atolls of Lakshadweep to the cold desert heights of Ladakh and French colonial enclaves of Puducherry.
+            </p>
+          </div>
+
+          <!-- 8 UT Cards Grid -->
+          <div class="cards-grid" id="uts-cards-grid">
+            <!-- Populated dynamically by search.js using BHARAT_DATA -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <h3>🇮🇳 Bharat Darshan</h3>
+          <p class="footer-tagline">“Celebrating India, One Tradition at a Time.”</p>
+          <p class="footer-desc">
+            A comprehensive, interactive cultural discovery platform built to educate, celebrate, and preserve the unparalleled diversity of India's states, territories, traditions, and arts.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="explore.html">Explore Hub</a></li>
+            <li><a href="#states-section">All 28 States</a></li>
+            <li><a href="#uts-section">8 Union Territories</a></li>
+            <li><a href="about.html">About Bharat Darshan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Cultural Dimensions</h5>
+          <ul class="footer-links">
+            <li><a href="explore.html?filter=dance">Classical & Folk Dance</a></li>
+            <li><a href="explore.html?filter=food">Regional Cuisines</a></li>
+            <li><a href="explore.html?filter=festivals">Sacred Festivals</a></li>
+            <li><a href="explore.html?filter=crafts">Art & Handicrafts</a></li>
+            <li><a href="explore.html?filter=heritage">UNESCO Heritage Sites</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Cultural Spotlights</h5>
+          <ul class="footer-links">
+            <li><a href="states/rajasthan.html">Rajasthan (Land of Kings)</a></li>
+            <li><a href="states/kerala.html">Kerala (God's Own Country)</a></li>
+            <li><a href="states/punjab.html">Punjab (Five Rivers)</a></li>
+            <li><a href="states/assam.html">Assam (Golden Silk)</a></li>
+            <li><a href="uts/ladakh.html">Ladakh (High Passes)</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Bharat Darshan. Built for educational and cultural discovery.</p>
+        <p>Crafted with pride celebrating 🇮🇳 <strong>India — One Nation, Many Cultures</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/main.js"></script>
+  
+  <!-- URL Query Filter Handler -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const filterParam = urlParams.get('filter');
+      if (filterParam) {
+        const targetChip = document.querySelector(`.filter-chip[data-filter="${filterParam}"]`);
+        if (targetChip) {
+          targetChip.click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
